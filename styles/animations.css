@@ -68,3 +68,37 @@
 .like-icon.is-liked .sparks {
   animation: sparks-flash 0.3s ease-in 0.3s;
 }
+
+@keyframes heart-pulse {
+  from, to {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+@keyframes sparks-flash {
+  from, to {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .button::before,
+  .card__icon-button,
+  .like-icon .core,
+  .like-icon .main-body,
+  .like-icon .contour {
+    transition: none;
+  }
+
+  .like-icon.is-liked .heart,
+  .like-icon.is-liked .sparks {
+    animation: none;
+  }
+}
