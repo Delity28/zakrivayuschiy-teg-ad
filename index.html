@@ -248,7 +248,13 @@
         <svg class="save-button__icon" aria-hidden="true"><use href="./svg/floppy.svg#floppy"></use></svg>
         <span class="button__text">Сохранить на память</span>
       </button>
-    </main>    
-    <script src="./scripts/like.js"></script>
+    </main>
+    <dialog class="save-dialog" aria-labelledby="save-message">
+      <svg class="save-dialog__icon" aria-hidden="true"><use href="./svg/floppy.svg#floppy"></use></svg>
+      <p class="save-dialog__message" id="save-message">Вставьте дискету, чтобы продолжить</p>
+      <form class="save-dialog__form" method="dialog">
+        <button class="button save-dialog__close" type="submit" autofocus><span class="button__text">ОК</span></button>
+      </form>
+    </dialog>    
   </body>
 </html>

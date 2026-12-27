@@ -83,6 +83,21 @@ header {
   object-position: center;
 }
 
+.card__label {
+  position: absolute;
+  inset-block-start: 25px;
+  inset-inline-end: 25px;
+  opacity: 0.5;
+  color: var(--ink-color);
+  font: 14px/1 var(--font-accent, monospace);
+  text-shadow:
+    -1px 0 var(--label-stroke-color),
+    1px 0 var(--label-stroke-color),
+    0 -1px var(--label-stroke-color),
+    0 1px var(--label-stroke-color);
+  mix-blend-mode: hard-light;
+}
+
 @supports ((text-stroke: 1px white) or (-webkit-text-stroke: 1px white)) {
   .card__label {
     -webkit-text-stroke: 1px var(--label-stroke-color);
@@ -101,4 +116,151 @@ header {
   display: flex;
   justify-content: flex-end;
   gap: 4px;
+}
+
+.button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  overflow: hidden;
+  min-block-size: 38px;
+  border: 2px solid var(--ink-color);
+  padding: 8px 16px;
+  background-color: var(--paper-color);
+  font: 14px/0.9 var(--font-accent, monospace);
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+}
+
+.button::before {
+  position: absolute;
+  inset: 0;
+  background-color: var(--ink-color);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s ease-in-out;
+  content: "";
+}
+
+.button:hover::before {
+  transform: scaleX(1);
+}
+
+.button__text,
+.save-button__icon {
+  position: relative;
+  color: var(--button-text-color);
+  mix-blend-mode: difference;
+}
+
+.button:focus,
+.card__icon-button:focus {
+  outline: none;
+}
+
+.button:focus {
+  box-shadow: 2px 2px 0 var(--ink-color);
+}
+
+.card__like-button {
+  inline-size: 130px;
+}
+
+.card__icon-button {
+  display: grid;
+  place-items: center;
+  border: 2px solid transparent;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.card__icon-button:focus-visible {
+  border-color: var(--ink-color);
+}
+
+.save-button {
+  display: flex;
+  max-inline-size: calc(100% - 24px);
+  margin: 50px auto 0;
+  padding-block: 15px;
+  padding-inline: 19px;
+  text-align: center;
+}
+
+.save-button__icon,
+.save-dialog__icon {
+  flex: none;
+  inline-size: 21px;
+  block-size: 21px;
+  fill: currentColor;
+}
+
+.save-dialog {
+  max-inline-size: calc(100% - 32px);
+  inline-size: 353px;
+  border: 2px solid var(--ink-color);
+  padding: 30px;
+  color: var(--ink-color);
+  background-color: var(--paper-color);
+  font: 14px/1.5 var(--font-accent, monospace);
+  text-transform: uppercase;
+}
+
+.save-dialog:not([open]) {
+  display: none;
+}
+
+.save-dialog[open] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 30px 20px;
+}
+
+.save-dialog::backdrop {
+  background-color: var(--backdrop-color);
+}
+
+.save-dialog__icon {
+  inline-size: 39px;
+  block-size: 39px;
+}
+
+.save-dialog__form,
+.save-dialog__close {
+  grid-column: 1 / -1;
+  inline-size: 100%;
+}
+
+@media (width <= 375px) {
+  .header__logo {
+    font-size: clamp(39px, 13.07vw, 49px);
+  }
+
+  .header__title {
+    font-size: clamp(12px, 3.73vw, 14px);
+  }
+
+  .card__label {
+    inset-inline-end: 11px;
+  }
+
+  .save-button {
+    flex-direction: column;
+  }
+
+  .save-button__icon {
+    inline-size: 28px;
+    block-size: 28px;
+  }
+
+  .save-dialog {
+    inline-size: 341px;
+    padding-inline: clamp(19px, 11vw, 40px);
+  }
 }
