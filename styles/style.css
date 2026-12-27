@@ -83,6 +83,31 @@ header {
   object-position: center;
 }
 
+
+.card__image_muted {
+  filter: grayscale(0.65);
+}
+
+.card__image_vivid {
+  filter: saturate(3.2);
+}
+
+.card__image_shift {
+  filter: hue-rotate(25deg);
+}
+
+.card__image_inverse {
+  filter: invert(0.78);
+}
+
+.card__image_sepia {
+  filter: sepia(0.9);
+}
+
+.card__image_blur {
+  filter: blur(9px);
+}
+
 .card__label {
   position: absolute;
   inset-block-start: 25px;
