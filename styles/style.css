@@ -82,3 +82,23 @@ header {
   object-fit: cover;
   object-position: center;
 }
+
+@supports ((text-stroke: 1px white) or (-webkit-text-stroke: 1px white)) {
+  .card__label {
+    -webkit-text-stroke: 1px var(--label-stroke-color);
+    text-stroke: 1px var(--label-stroke-color);
+    text-shadow: none;
+  }
+}
+
+.card__body {
+  display: grid;
+  gap: 25px;
+  padding: 25px;
+}
+
+.card__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
